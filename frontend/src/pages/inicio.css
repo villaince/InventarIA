@@ -1,0 +1,66 @@
+.inicio-panel { max-width: 1460px; margin: 0 auto; }
+.inicio-cabecera {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; padding: clamp(18px, 4vw, 34px); border: 1px solid var(--borde); border-radius: 16px;
+  background: linear-gradient(120deg, #142b35, #111a2e 72%);
+}
+.inicio-cabecera h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.1; }
+.inicio-cabecera .pn-sub { margin: 8px 0 0; }
+.inicio-rol { margin: 0 0 9px; color: #86e5ca; font-size: .85rem; font-weight: 700; }
+.inicio-metricas, .inicio-leyenda, .inicio-barras { margin-top: 0; }
+.inicio-metricas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); }
+.inicio-metrica { --acento: #55e0bd; border-top: 3px solid var(--acento); border-radius: 12px; }
+.inicio-metrica strong { color: var(--acento); font-variant-numeric: tabular-nums; }
+.inicio-metrica small { text-transform: none; }
+.inicio-tono-1 { --acento: #8caaff; }
+.inicio-tono-2 { --acento: #ffc687; }
+.inicio-tono-3 { --acento: #f095a9; }
+.inicio-metrica dd { margin: 0; display: flex; align-items: center; justify-content: space-between; }
+.inicio-metrica a {
+  display: grid; place-items: center; min-width: 35px; min-height: 35px; color: var(--acento);
+  border: 1px solid var(--borde); border-radius: 8px; text-decoration: none;
+}
+.inicio-metrica a:hover { border-color: var(--acento); }
+.inicio-columnas { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+.inicio-columnas > :only-child { grid-column: 1 / -1; }
+.inicio-carga { margin-bottom: 18px; }
+.inicio-grafica h2, .inicio-guia h2 { margin-bottom: 8px; }
+.inicio-distribucion {
+  display: grid; grid-template-columns: minmax(134px, 177px) minmax(135px, 1fr);
+  align-items: center; gap: clamp(12px, 2vw, 28px); margin: 26px 0 10px;
+}
+.inicio-anillo { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; width: 100%; max-width: 177px; margin: auto; }
+.inicio-anillo-centro {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--card);
+}
+.inicio-anillo-centro strong { font-size: clamp(22px, 4vw, 34px); line-height: 1.1; }
+.inicio-anillo-centro span, .inicio-leyenda span { font-size: 13px; color: var(--suave); }
+.inicio-leyenda, .inicio-barras { list-style: none; margin-bottom: 0; padding: 0; }
+.inicio-leyenda li { display: grid; grid-template-columns: 9px 1fr auto; align-items: center; gap: 9px; padding: 8px 0; }
+.inicio-leyenda i { width: 9px; height: 9px; border-radius: 50%; }
+.inicio-barras { display: grid; gap: 15px; }
+.inicio-barras li > div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 5px; }
+.inicio-pista { display: block; height: 8px; overflow: hidden; border-radius: 8px; background: var(--borde); }
+.inicio-pista i { display: block; height: 100%; border-radius: inherit; }
+.inicio-vacio { margin: 16px 0 0; }
+.inicio-tareas { display: grid; }
+.inicio-tareas a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--borde); padding: 13px 0; text-decoration: none; color: var(--texto);
+}
+.inicio-tareas small { display: block; margin-top: 4px; color: var(--suave); line-height: 1.4; font-size: .85rem; }
+.inicio-tareas span, .inicio-ayuda { color: #86e5ca; }
+.inicio-tareas a:hover strong { text-decoration: underline; }
+.inicio-ayuda {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; padding: 9px 12px;
+  background: #152c32; border: 1px solid #2a5157; border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.inicio-ayuda:hover { border-color: #86e5ca; }
+.inicio-panel a:focus-visible { outline: 2px solid #86e5ca; outline-offset: 3px; }
+.inicio-tabla-titulo { display: flex; align-items: baseline; gap: 8px; }
+@media (max-width: 1050px) { .inicio-columnas { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 600px) {
+  .inicio-metricas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+}
+@media (max-width: 440px) { .inicio-distribucion { grid-template-columns: 1fr; } }

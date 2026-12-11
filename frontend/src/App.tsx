@@ -11,7 +11,6 @@ import NuevaSolicitud from './pages/NuevaSolicitud';
 import Prestamos from './pages/Prestamos';
 import { Asistente, Incidencias, Movimientos } from './pages/ConsultasPanel';
 import { AutorizarTraslado, EjecutarTraslados } from './pages/Traslados';
-import Resumen from './pages/administrador/Resumen';
 import Usuarios from './pages/administrador/Usuarios';
 import Inventario from './pages/administrador/Inventario';
 import Catalogos from './pages/administrador/Catalogos';
@@ -102,7 +101,7 @@ export default function App() {
               </RutaProtegida>
             }
           >
-            <Route index element={<Resumen />} />
+            <Route index element={<InicioOperativo rol="ADMINISTRADOR" />} />
             <Route path="usuarios" element={<Usuarios />} />
             <Route path="inventario" element={<Inventario />} />
             <Route path="catalogos" element={<Catalogos />} />
@@ -120,7 +119,7 @@ export default function App() {
                 <PanelLayout titulo={titulo} items={[{ a: base, texto: 'Resumen', fin: true }, ...menu]} />
               </RutaProtegida>
             }>
-              <Route index element={<InicioOperativo rol={rol} accesos={menu.slice(0, 3).map(i => ({ ruta: i.a, texto: i.texto }))} />} />
+              <Route index element={<InicioOperativo rol={rol} />} />
               {pantallas.map(([ruta, , pagina]) => <Route key={ruta} path={ruta} element={<div key={ruta}>{pagina}</div>} />)}
             </Route>;
           })}

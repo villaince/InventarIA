@@ -37,6 +37,9 @@
   display: grid; place-items: center;
 }
 .pn-logo b { color: var(--teal); }
+.pn-marca { display: grid; gap: 14px; }
+.pn-navegacion { display: contents; }
+.pn .pn-menu-movil { display: none; }
 .pn-rol { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--suave); padding: 0 6px; }
 .pn-menu { display: grid; gap: 2px; }
 .pn-menu a {
@@ -131,6 +134,8 @@
 .pn-filtro-botones { margin-bottom: 0; }
 .pn-estado { background: rgba(0, 212, 178, 0.1); color: var(--teal); text-transform: capitalize; }
 .pn-texto { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pn-sugerencias { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.pn-sugerencias button { text-align: left; }
 .pn-separado { margin-top: 14px; }
 .pn-acciones a { color: var(--teal); align-self: center; }
 .pn-campos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
@@ -143,7 +148,14 @@
 
 @media (max-width: 800px) {
   .pn { grid-template-columns: 1fr; }
-  .pn-lateral { position: static; height: auto; }
+  .pn-lateral {
+    position: static; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; border-right: 0; border-bottom: 1px solid var(--borde); padding: 12px 14px;
+  }
+  .pn-marca { gap: 6px; }
+  .pn .pn-menu-movil { display: block; }
+  .pn-navegacion { display: none; grid-column: 1 / -1; }
+  .pn-navegacion.abierto { display: grid; gap: 12px; }
   .pn-menu { display: flex; flex-wrap: wrap; }
   .pn-contenido { padding: 18px; }
   .pn-dos { grid-template-columns: 1fr; }

@@ -58,17 +58,24 @@ export function Incidencias({ acopio = false }: { acopio?: boolean }) {
 
 export function Asistente() {
   const enviar = useEnviar();
+  const [pregunta, setPregunta] = useState('');
   const [resultado, setResultado] = useState<{ respuesta: string; fuente: string; datos: unknown[] } | null>(null);
   return <>
     <Cabecera titulo="Asistente de inventario" descripcion="Consulta disponibilidad y operaciones dentro del alcance de tu rol." />
     <section className="pn-caja">
       <Accion exito="" enviar={async f => {
         setResultado(null);
-        const pregunta = String(f.get('pregunta')).trim();
-        if (pregunta.length < 2) throw new Error('Escribe una pregunta de al menos dos caracteres.');
-        setResultado(await enviar('/ia/consulta', 'POST', { pregunta }));
+        const consulta = String(f.get('pregunta')).trim();
+        if (consulta.length < 2) throw new Error('Escribe una pregunta de al menos dos caracteres.');
+        setResultado(await enviar('/ia/consulta', 'POST', { pregunta: consulta }));
       }}>{ocupado => <>
-        <label>Pregunta<textarea name="pregunta" required minLength={2} maxLength={500} rows={3} /></label>
+        <label>Pregunta<textarea name="pregunta" required minLength={2} maxLength={500} rows={3}
+          value={pregunta} onChange={e => setPregunta(e.target.value)} /></label>
+        <div className="pn-sugerencias" role="group" aria-label="Preguntas sugeridas">
+          {['¿Cuántas solicitudes están pendientes?', '¿Qué materiales están por agotarse?', '¿Qué equipos están dañados?'].map(texto =>
+            <button key={texto} type="button" className="pn-sec pn-peq" onClick={() => setPregunta(texto)}>{texto}</button>
+          )}
+        </div>
         <button>{ocupado ? 'Consultando…' : 'Consultar'}</button>
       </>}</Accion>
     </section>
