@@ -10,6 +10,7 @@
 | PA-03 | Registrar devolución | Estado Disponible (si está en buen estado) |
 | PA-04 | Consultar historial | Todos los movimientos visibles |
 | PA-05 | Registrar elemento sin nombre | Registro rechazado |
+| TP-01 | Editar un elemento propio, uno ajeno y una referencia sin creador registrado | Se registra la edición propia o administrativa de referencias sin creador. Se rechaza la edición ajena y se conserva el saldo |
 | PA-06 | Generar reporte de consumos con intervalo válido e invertir sus fechas | CSV descargable con filtros válidos; HTTP 422 con intervalo invertido |
 
 ## Pruebas complementarias

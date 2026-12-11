@@ -5,7 +5,7 @@ Ninguna tarea se considera terminada por existir una carpeta. Marcar al verifica
 - [ ] **T01 · Todos** — Revisar constitución, alcance y decisiones. — — / especificación aprobada
 - [ ] **T02 · E2** — Migrar SQL a 18 tablas; rol APRENDIZ, aval, reportes y restricciones; ejecutar pruebas. — T01 / migración y PC-13–18
 - [ ] **T03 · E1** — Configurar FastAPI, conexión, JWT y roles (SPEC-06,07). — T01, T02 / PC-07
-- [ ] **T04 · E2** — Catálogo, fichas y asignaciones, ingresos y consultas (SPEC-01,02,08,18,19,22). — T02, T03 / PA-01,05; PC-01,02,09
+- [ ] **T04 · E2** — Catálogo, edición de elementos propios, fichas y asignaciones, ingresos y consultas (SPEC-01,02,08,18,19,22). — T02, T03 / PA-01,05; TP-01; PC-01,02,09
 - [ ] **T05 · E3** — Solicitudes, aval, autorización y consumo (SPEC-09,10,11,20,23,24,27). — T03,T04 / PC-02,10
 - [ ] **T06 · E3** — Préstamos, devoluciones e incidencias (SPEC-03,04,13,25,26). — T05 / PA-02,03; PC-03,04
 - [ ] **T07 · E2** — Traslados y trazabilidad (SPEC-05,12). — T04,T06 / PA-04; PC-05

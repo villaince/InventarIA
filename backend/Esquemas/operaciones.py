@@ -29,14 +29,15 @@ class Asignacion(BaseModel):
     aprendiz_id: ID|None=None
     instructor_id: ID|None=None
     activo: bool=True
-class Elemento(BaseModel):
+class ElementoEditable(BaseModel):
     codigo: Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=50)]
     nombre: Nombre
     descripcion: str|None=None
     categoria_id: ID
+    stock_minimo: Decimal=Field(default=0,ge=0,max_digits=12,decimal_places=2,allow_inf_nan=False)
+class Elemento(ElementoEditable):
     tipo: Literal['CONSUMIBLE','RETORNABLE']
     unidad_medida: str=Field(default='unidad',min_length=1,max_length=30)
-    stock_minimo: Decimal=Field(default=0,ge=0,max_digits=12,decimal_places=2,allow_inf_nan=False)
 class Ingreso(BaseModel):
     elemento_id: ID
     ubicacion_id: ID

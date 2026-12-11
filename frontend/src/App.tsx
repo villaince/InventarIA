@@ -28,6 +28,7 @@ const MENU_ADMIN: ItemMenu[] = [
   { a: '/administrador/catalogos', texto: 'Catálogos' },
   { a: '/administrador/fichas', texto: 'Fichas' },
   { a: '/administrador/reportes', texto: 'Reportes' },
+  { a: '/administrador/asistente', texto: 'Asistente IA' },
 ];
 
 type RolOperativo = Exclude<Rol, 'ADMINISTRADOR'>;
@@ -107,6 +108,7 @@ export default function App() {
             <Route path="catalogos" element={<Catalogos />} />
             <Route path="fichas" element={<Fichas />} />
             <Route path="reportes" element={<Reportes />} />
+            <Route path="asistente" element={<Asistente />} />
           </Route>
 
           {(Object.keys(paneles) as RolOperativo[]).map(rol => {

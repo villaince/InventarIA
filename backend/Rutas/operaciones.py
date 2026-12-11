@@ -58,11 +58,60 @@ def instructor(id:int,b:Asignacion,u=A,db=D): return asignar(id,b,u,db,'INSTRUCT
 @router.get('/fichas/{id}/miembros')
 def miembros(id:int,u=A,db=D):
     return rows(db,"SELECT u.id,u.nombre,'APRENDIZ' AS rol,a.activo FROM aprendices_fichas a JOIN usuarios u ON u.id=a.aprendiz_id WHERE a.ficha_id=:id UNION ALL SELECT u.id,u.nombre,'INSTRUCTOR',a.activo FROM instructores_fichas a JOIN usuarios u ON u.id=a.instructor_id WHERE a.ficha_id=:id",id=id)
+CREACION_ELEMENTO = """
+    SELECT 1 FROM auditoria a
+    WHERE a.tabla = 'elementos' AND a.accion = 'CREAR'
+      AND a.registro_id = e.id
+"""
+PERMISO_EDICION_ELEMENTO = f"""(
+    EXISTS ({CREACION_ELEMENTO} AND a.usuario_id = :actor)
+    OR (:es_admin AND NOT EXISTS ({CREACION_ELEMENTO}))
+)"""
+
 @router.get('/elementos')
 def inventario(nombre:str='',categoria_id:int|None=None,ubicacion_id:int|None=None,u=U,db=D):
-    return rows(db,'SELECT v.* FROM v_inventario v JOIN elementos e ON e.id=v.elemento_id WHERE v.activo AND (lower(v.nombre) LIKE lower(:n) OR lower(v.codigo) LIKE lower(:n)) AND (CAST(:c AS bigint) IS NULL OR e.categoria_id=:c) AND (CAST(:l AS bigint) IS NULL OR v.ubicacion_id=:l) ORDER BY v.nombre,v.ubicacion_id',n='%'+nombre+'%',c=categoria_id,l=ubicacion_id)
+    campos_edicion = f", e.descripcion, e.categoria_id, {PERMISO_EDICION_ELEMENTO} AS puede_editar" if u.rol.nombre in ('ADMINISTRADOR', 'ACOPIO') else ""
+    return rows(db, f"""
+        SELECT v.* {campos_edicion}
+        FROM v_inventario v JOIN elementos e ON e.id = v.elemento_id
+        WHERE v.activo AND (lower(v.nombre) LIKE lower(:n) OR lower(v.codigo) LIKE lower(:n))
+          AND (CAST(:c AS bigint) IS NULL OR e.categoria_id = :c)
+          AND (CAST(:l AS bigint) IS NULL OR v.ubicacion_id = :l)
+        ORDER BY v.nombre, v.ubicacion_id
+    """, actor=u.id, es_admin=u.rol.nombre == 'ADMINISTRADOR', n='%'+nombre+'%', c=categoria_id, l=ubicacion_id)
+
 @router.post('/elementos',status_code=201)
-def elemento(b:Elemento,u=B,db=D): return write(db,'INSERT INTO elementos(codigo,nombre,descripcion,categoria_id,tipo,unidad_medida,stock_minimo) VALUES(:codigo,:nombre,:descripcion,:categoria_id,:tipo,:unidad_medida,:stock_minimo) RETURNING *',**b.model_dump())
+def elemento(b:Elemento,u=B,db=D):
+    return write(db, """
+        WITH nuevo AS (
+            INSERT INTO elementos(codigo,nombre,descripcion,categoria_id,tipo,unidad_medida,stock_minimo)
+            VALUES(:codigo,:nombre,:descripcion,:categoria_id,:tipo,:unidad_medida,:stock_minimo)
+            RETURNING *
+        ), log AS (
+            INSERT INTO auditoria(usuario_id,accion,tabla,registro_id)
+            SELECT :actor,'CREAR','elementos',id FROM nuevo
+        )
+        SELECT * FROM nuevo
+    """, actor=u.id, **b.model_dump())
+
+@router.put('/elementos/{id}')
+def editar_elemento(id:int,b:ElementoEditable,u=B,db=D):
+    resultado = write(db, f"""
+        WITH editado AS (
+            UPDATE elementos e
+            SET codigo = :codigo, nombre = :nombre, descripcion = :descripcion,
+                categoria_id = :categoria_id, stock_minimo = :stock_minimo
+            WHERE e.id = :id AND {PERMISO_EDICION_ELEMENTO}
+            RETURNING e.*
+        ), log AS (
+            INSERT INTO auditoria(usuario_id,accion,tabla,registro_id,detalles)
+            SELECT :actor,'EDITAR','elementos',editado.id,to_jsonb(editado) FROM editado
+        )
+        SELECT * FROM editado
+    """, id=id, actor=u.id, es_admin=u.rol.nombre == 'ADMINISTRADOR', **b.model_dump())
+    if 'id' not in resultado:
+        raise HTTPException(404, 'No se encontró un elemento editable con ese identificador.')
+    return resultado
 @router.get('/unidades')
 def unidades(elemento_id:int|None=None,ubicacion_id:int|None=None,u=B,db=D):
     return rows(db,"SELECT ue.*,e.nombre FROM unidades_elemento ue JOIN elementos e ON e.id=ue.elemento_id WHERE (CAST(:e AS bigint) IS NULL OR ue.elemento_id=:e) AND (CAST(:l AS bigint) IS NULL OR ue.ubicacion_id=:l) ORDER BY ue.id",e=elemento_id,l=ubicacion_id)

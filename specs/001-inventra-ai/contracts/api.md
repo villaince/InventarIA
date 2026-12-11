@@ -22,7 +22,8 @@
 | POST /usuarios | Admin | nombre, documento, correo, contrasena, rol_id | 201: usuario / 07 |
 | PATCH /usuarios/{id} | Admin | activo, rol_id (según permiso) | 200: usuario / 07 |
 | GET /elementos | Todos | nombre, categoria_id, ubicacion_id | 200: inventario filtrado / 02 |
-| POST /elementos | Admin/acopio | codigo, nombre, categoria_id, tipo, unidad_medida | 201: catálogo / 01 |
+| POST /elementos | Admin/acopio | codigo, nombre, categoria_id, tipo, unidad_medida | 201: catálogo con creación auditada / 01 |
+| PUT /elementos/{id} | Creador autorizado o administrador si falta el registro del creador | codigo, nombre, descripcion, categoria_id, stock_minimo | 200 detalle actualizado; 404 si está fuera de su alcance / 01 |
 | POST /movimientos/ingresos | Admin/acopio | elemento_id, ubicacion_id, procedencia; cantidad o codigo_inventario | 201: ingreso y saldo/unidad / 01,08 |
 
 ## Solicitudes y préstamos

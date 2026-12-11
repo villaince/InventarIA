@@ -250,6 +250,8 @@ Escenario principal: Dado un código nuevo y campos válidos, cuando registra el
 
 Escenario alternativo: Código duplicado o nombre vacío: rechazar sin crear registro.
 
+El administrador o encargado de acopio puede editar el código, nombre, descripción, categoría y stock mínimo de un elemento que haya creado. El administrador también puede editar referencias cargadas por SQL o anteriores al registro de creadores. La auditoría registra las altas y las ediciones. TP-01 verifica los permisos y la conservación del saldo.
+
 ### SPEC-02 · Consultar inventario
 
 Trazabilidad: HU-02 | RF-02; RN-06 | Pruebas: PC-01.
