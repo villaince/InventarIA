@@ -1,0 +1,112 @@
+/* Login Inventra AI · tema oscuro (colores del mockup, tonos suaves para la vista) */
+.lg {
+  --bg: #0b1220;
+  --marca: #0f172a;
+  --card: #111a2e;
+  --campo: #0d1526;
+  --borde: #22304d;
+  --texto: #e2e8f0;
+  --suave: #94a3b8;
+  --verde: #2e8b00;
+  --verde-h: #39a900;
+  --teal: #00d4b2;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  color: var(--texto);
+}
+.lg-solo { grid-template-columns: 1fr; place-items: center; }
+
+/* Lado izquierdo */
+.lg-marca {
+  background: var(--marca);
+  border-right: 1px solid var(--borde);
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.lg-logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; }
+.lg-logo span {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--verde); color: #fff;
+  display: grid; place-items: center;
+}
+.lg-logo b { color: var(--teal); }
+.lg-marca h1 { font-size: 34px; line-height: 1.2; margin: 24px 0 0; max-width: 420px; }
+.lg-marca p { color: var(--suave); line-height: 1.6; max-width: 420px; margin: 0; }
+.lg-sena {
+  margin-top: 12px; width: fit-content;
+  font-size: 12px; color: var(--suave);
+  border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px;
+}
+
+/* Lado derecho */
+.lg-lado { display: grid; place-items: center; padding: 32px; }
+.lg-form {
+  width: 100%; max-width: 400px;
+  background: var(--card);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 28px;
+}
+.lg-form h2 { font-size: 22px; margin: 0 0 4px; }
+.lg-sub { color: var(--suave); font-size: 14px; margin: 0 0 20px; }
+
+.lg label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; margin-bottom: 14px; color: var(--texto); }
+.lg input {
+  width: 100%;
+  background: var(--campo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+.lg input::placeholder { color: #566480; }
+.lg input:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: transparent; }
+
+.lg-clave { position: relative; }
+.lg-clave input { padding-right: 82px; }
+.lg .lg-ver {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: transparent; color: var(--suave);
+  padding: 6px 8px; font-size: 12px; font-weight: 600;
+}
+
+.lg .lg-enviar { width: 100%; margin-top: 4px; padding: 12px; background: var(--verde); color: #fff; }
+.lg .lg-enviar:hover { background: var(--verde-h); filter: none; }
+
+.lg-error {
+  background: #2a1417; border: 1px solid #5b2328; color: #fca5a5;
+  border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+
+/* Cuentas de prueba */
+.lg-demo { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--borde); }
+.lg-demo p { font-size: 12px; color: var(--suave); margin: 0 0 8px; }
+.lg-demo div { display: flex; flex-wrap: wrap; gap: 6px; }
+.lg .lg-demo button {
+  background: var(--campo); color: var(--suave);
+  border: 1px solid var(--borde); border-radius: 6px;
+  padding: 6px 10px; font-size: 12px; font-weight: 500;
+}
+.lg .lg-demo button:hover { color: var(--texto); filter: none; border-color: var(--teal); }
+
+/* Panel provisional (se borra cuando estén los paneles reales) */
+.lg-tarjeta {
+  width: 100%; max-width: 420px;
+  background: var(--card); border: 1px solid var(--borde);
+  border-radius: 14px; padding: 28px;
+}
+.lg-tarjeta h2 { margin: 0 0 6px; }
+.lg-tarjeta p { color: var(--suave); margin: 0 0 8px; }
+.lg .lg-salir { margin-top: 16px; background: var(--campo); border: 1px solid var(--borde); color: var(--texto); }
+
+@media (max-width: 850px) {
+  .lg { grid-template-columns: 1fr; }
+  .lg-marca { padding: 24px; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .lg-marca h1, .lg-marca p, .lg-sena { display: none; }
+}
